@@ -328,11 +328,11 @@ _Focus Areas: Machine Learning, Statistical Learning, Autonomous Systems, Energy
 </details>
 
 <details>
-<summary>Click to expand UCSD Courses (GPA - <b>3.83 out of 4.00</b>)</summary>
+<summary>Click to expand UCSD Courses (GPA - <b>3.86 out of 4.00</b>)</summary>
   
 | Code      | Course                             | Grade |
 | --------- | ---------------------------------- | ----- |
-| CSE 258   | RECOMMENDER SYS & WEB MINIING              | TBD    |
+| CSE 258   | RECOMMENDER SYS & WEB MINIING              | A+    |
 | ECE 143   | PROGRAMMING FOR DATA ANALYSIS              | TBD    |
 | ECE 148   | INTRODUCTION TO AUTONOMOUS VEHICLES        | A      |
 | ECE 225A  | PROBABILITY AND STATISTICS FOR DATA SCIENCE | B+    |
@@ -343,7 +343,7 @@ _Focus Areas: Machine Learning, Statistical Learning, Autonomous Systems, Energy
 | ECE 276A  | SENSING AND ESTIMATION IN ROBOTICS         | A      |
 | ECE 276B  | PLANNING AND LEARNING IN ROBOTICS          | A      |
 | ECE 285   | DATA SCIENCE AND AI FOR SMART GRIDS        | A      |
-| ECE 285   | DEEP GENERATIVE MODELS                     | TBD    |
+| ECE 285   | DEEP GENERATIVE MODELS                     | A    |
 
 </details>
 
