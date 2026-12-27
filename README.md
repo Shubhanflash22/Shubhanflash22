@@ -9,9 +9,9 @@
 
 My passion sits at the intersection of **mathematics, machine learning, and optimization** — I'm drawn less to using models off the shelf and more to understanding the principles that make them work, especially when that understanding can be applied to real-world constraints like energy, cost, and time.
 
-I'm currently pursuing my **MS in Machine Learning and Data Science (ECE) at UC San Diego**, where I work with the **Yuanyuan Lab** on energy-aware scheduling for electric construction equipment. I've built a multi-stage computer vision pipeline (**YOLOv8, DeepSORT, 3D ResNet-18**) to convert 34+ hours of construction site footage into per-activity energy profiles, hitting **88.81% recognition accuracy** across activity classes. I'm now benchmarking deterministic vs. stochastic MPC formulations to schedule mobile EV charging in real time — work that's been featured by UC San Diego. Math has always been core to how I approach this: I hold an **M.Sc. in Mathematics** alongside my **B.E. in Electrical and Electronics Engineering from BITS Pilani**.
+I'm currently pursuing my **MS in Machine Learning and Data Science (ECE) at UC San Diego**, where I work with the **Yuanyuan Lab** on energy-aware scheduling for electric construction equipment. I've built a multi-stage computer vision pipeline (**YOLOv8, DeepSORT, 3D ResNet-18**) to convert 34+ hours of construction site footage into per-activity energy profiles, reaching **87.9% recognition accuracy** across 5 activity classes. I then developed a stochastic MPC that schedules mobile EV charging alongside excavator work, cutting simulated operating cost by **60.2%** vs. open-loop scheduling, and wrote it up as first author in a paper submitted to IEEE PESGM 2027 ([arXiv:2611.20392](https://arxiv.org/abs/2611.20392)) — part of a project [featured by UC San Diego](https://today.ucsd.edu/story/could-mobile-batteries-enable-electric-construction-vehicles-and-enhance-grid-resilience). Math has always been core to how I approach this: I hold an **M.Sc. in Mathematics** alongside my **B.E. in Electrical and Electronics Engineering from BITS Pilani**.
 
-Before UCSD, I spent just over a year as a **Data Scientist at Piramal Pharma**, where I owned the end-to-end lifecycle of ML forecasting models (predicting inventory stock-out/expiry risk 24 months out), built scalable data pipelines on Azure Databricks and Snowflake that cut processing time by 60%, and automated pricing workflows that reduced turnaround time by 70%. Earlier, as a **Software Development Engineer Intern at Amazon**, I built data validation and pipeline auditing tools that caught discrepancies across 5+ downstream pipelines, helping prevent losses of up to $5 million.
+Before UCSD, I spent just over a year as a **Machine Learning Engineer at Piramal Pharma**, where I owned the end-to-end lifecycle of ML forecasting models (predicting inventory stock-out/expiry risk 24 months out), built scalable data pipelines on Azure Databricks and Snowflake that cut processing time by 60%, and automated pricing workflows that reduced turnaround time by 70%. Earlier, as a **Software Development Engineer Intern at Amazon**, I built data validation and pipeline auditing tools that caught discrepancies across 5+ downstream pipelines, helping prevent losses of up to $5 million.
 
 Outside of work, I like building end-to-end systems that combine optimization with modern ML: an agentic AI tool (**LangGraph + MILP**) for residential solar and battery sizing, a multimodal attention-detection system fusing facial and audio signals for classroom engagement, and research into noise-conditioned controllability in text-to-image diffusion models.
 
@@ -26,14 +26,14 @@ I'm always happy to talk optimization, applied ML, or anything at the intersecti
 
 | Category                        | Skills / Tools                                                                   |
 | ------------------------------- | -------------------------------------------------------------------------------- |
-| **Programming Languages**       | Python, Java, C, C++, Scala, R, MATLAB, SQL, ROS/ROS2, Linux                     |
-| **Frameworks & Libraries**      | Pandas, NumPy, SciPy, Scikit-learn, TensorFlow, Keras, PyTorch, Hugging Face, OpenCV, MediaPipe, Librosa |
-| **AI/ML Techniques**            | Computer Vision, NLP, Deep Learning, Generative & Diffusion Models, Sequence Modeling (LSTM/BiLSTM), Reinforcement Learning, Predictive Modeling |
+| **Programming Languages**       | Python, Java, C, C++, Scala, R, Julia, MATLAB, SQL, ROS/ROS2, Linux                     |
+| **Frameworks & Libraries**      | Pandas, NumPy, SciPy, Scikit-learn, XGBoost, LightGBM, CatBoost, TensorFlow, Keras, PyTorch, Hugging Face, OpenCV, MediaPipe, Librosa |
+| **AI/ML Techniques**            | Computer Vision, NLP, Deep Learning, Generative & Diffusion Models, Sequence Modeling (LSTM/BiLSTM), Reinforcement Learning, Recommender Systems, Bayesian Inference (PyMC), Predictive Modeling |
 | **Robotics & Control**          | SLAM (VI-SLAM, ICP, Occupancy Grid Mapping), Kalman/Extended Kalman Filtering, Motion Planning (Weighted A*), Dynamic Programming, Model Predictive Control, Optimal Control (CEC/GPI), Sensor Fusion, Embedded C |
-| **Optimization & Solvers**      | Convex/Nonlinear Optimization, MILP, CasADi, IPOPT, Game Theory                  |
-| **LLMs & Agents**               | LangGraph, RAG, Ollama, vLLM, LLaMA, Whisper, Stable Diffusion (Diffusers)       |
-| **Cloud & Tools**               | AWS (Lambda, S3, CloudFormation), Azure (Databricks, ADF, Functions), Snowflake, Docker, Kubernetes, GTSAM |
-| **Software Engineering**        | Full-stack development, CI/CD pipelines, ETL, Automation                         |
+| **Optimization & Solvers**      | Convex/Nonlinear Optimization, MILP, Gurobi, HiGHS, JuMP, CasADi, IPOPT, Game Theory                  |
+| **LLMs & Agents**               | LangGraph, AI Agents, RAG, MCP, LLM Evaluation, Claude Code, Ollama, vLLM, LLaMA, Whisper, Stable Diffusion (Diffusers)       |
+| **Cloud & Tools**               | AWS (Lambda, S3, CloudFormation), Azure (Databricks, ADF, Functions), Snowflake, PostgreSQL, Qlik Sense, Docker, Kubernetes, GTSAM |
+| **Software Engineering**        | Full-stack development, CI/CD pipelines, REST APIs (FastAPI), ETL, Automation                         |
 
 </details>
 
@@ -48,16 +48,72 @@ _Focus Areas: Machine Learning, Statistical Learning, Autonomous Systems, Energy
 ---
 ### 🚜 Excavator Activity Recognition & Energy-Aware Charging — Research at Yuanyuan Lab, UC San Diego
 **Oct 2025 – Ongoing**
-* Built a multi-stage computer-vision pipeline chaining YOLOv8 detection, DeepSORT multi-object tracking, a physics-constrained finite state machine, and transfer-learned 3D ResNet-18 spatiotemporal classification with automated CVAT annotation, converting **34+ hours** of raw construction-site footage into per-subactivity energy profiles for mobile electric excavator charging dispatch.
-* Achieved **88.81%** recognition accuracy across 5 activity classes, surpassing a prior 3-class benchmark of 86.7%; applied Bayesian regression for hidden-state power estimation and built automated tooling for class-balanced clip extraction.
-* Benchmarking deterministic certainty-equivalent MPC against scenario-based stochastic MPC over a 24-hour dispatch window to produce real-time mobile charging schedules that curb on-site battery depletion, demand charges, and grid carbon impact.
+* Built a multi-stage computer-vision pipeline chaining YOLOv8 detection, DeepSORT multi-object tracking, physics-based idling detection, and a fine-tuned 3D ResNet-18 to convert **34+ hours** of raw construction-site footage into excavator activity timelines.
+* Achieved **87.9%** accuracy across 5 activity classes on 11 validation videos, slightly above a prior benchmark of 87.6% on an easier 3-class problem; built automated tooling for CVAT annotation and class-balanced clip extraction.
+* Modeled per-activity excavator power draw with Bayesian linear regression on field data, achieving **0.119 kWh** MAE in energy prediction and supplying uncertainty estimates for charging optimization.
+* Developed a scenario-based stochastic MPC to jointly schedule mobile charging station routing, charging, and excavator work, cutting mean operating cost by **60.2%** vs. open-loop scheduling and **23.3%** vs. deterministic MPC over 100 simulated runs.
+* First author on the resulting paper, submitted to IEEE PESGM 2027: [arXiv:2611.20392](https://arxiv.org/abs/2611.20392) ([code](https://github.com/Shubhanflash22/CEV-MCS-MPC-Joint-Scheduling)).
 
-**Tools:** Python, PyTorch, YOLOv8, 3D ResNet, DeepSORT, OpenCV, CVAT, MPC, Bayesian Regression, Pandas, SciPy
+**Tools:** Python, Julia, JuMP, Gurobi, PyTorch, YOLOv8, 3D ResNet, DeepSORT, OpenCV, CVAT, MPC, PyMC, Pandas, SciPy
+
+---
+### 📚 Projects of CSE 258 - Recommender Systems & Web Mining
+**Sept 2026 – Dec 2026**
+* **Goodreads Recommendation Challenge:** built stacked recommenders for 6 rating, interaction, next-item, and time-gap prediction tasks, combining from-scratch ALS, implicit ALS, and BPR with two-tower networks, a GRU, and gradient-boosted stackers.
+* Beat the course baseline on all **6** public leaderboard tasks, cutting rating MSE by **27%** (0.743 to 0.540) and raising interaction accuracy from 87.2% to **94.6%** and next-item accuracy from 81.9% to **92.1%**.
+* **F1 Finishing Position Prediction:** engineered 56 leakage-safe pre-race features over 5,108 driver-race records (2014-2025) and compared 11 model families using rolling-season validation, holding out the full 2025 season for testing.
+* Reduced test MAE by **21%** vs. the starting-grid baseline (2.89 to **2.29** positions) with a 5-model ensemble, and built an interactive website comparing predicted and actual results by race.
+
+**Tools:** Python, PyTorch, Scikit-learn, CatBoost, LightGBM, XGBoost, LSTM, Pandas, NumPy
+
+---
+### 🖼️ Projects of ECE 285 - Deep Generative Models
+**Sept 2026 – Dec 2026**
+* **Faithful Diffusion-Based Super-Resolution:** trained 61.8M-parameter conditional diffusion models for 4× super-resolution with an adjustable generation-strength control, capturing **90–95%** of the full perceptual (LPIPS) gain on BSD100 at **40%** of the compute.
+* Added a back-projection constraint that raised input consistency from about 50–55 dB to over **80 dB** with minimal LPIPS change, evaluated across 85,368 scored outputs using paired bootstrap and Wilcoxon tests.
+* **Homework:** implemented a convolutional VAE, a hinge-loss GAN, and a 40.9M-parameter U-Net DDPM from scratch for 128×128 image synthesis (chest X-rays, WikiArt paintings, histopathology patches), cutting GAN FID from 89.7 to **39.1** and reaching **19.1** FID with the DDPM.
+
+**Tools:** Python, PyTorch, DDPM/DDIM, Kubernetes, NumPy
+
+---
+### 🧠 Projects of AI201 - CodePath
+**Sept 2026 – Dec 2026**
+* **The Unofficial Guide (RAG):** built a retrieval-augmented QA system over 14 regional guides with heading-aware chunking and source-cited answers, retrieving the correct passage in **15/15** evaluation runs and refusing **5/5** out-of-scope questions.
+* **FitFindr (AI agent):** built a tool-using thrift shopping agent that chains listing search, price comparison, outfit suggestion, and caption generation through shared session state, exposing search as an MCP tool and meeting all 5 acceptance criteria in **5/5** trials each.
+* **TakeMeter (fine-tuning):** curated a 367-post r/IndianCricket dataset with a 4-class taxonomy and fine-tuned DistilBERT, then fixed a class-imbalance failure that raised minority-class F1 from 0.00 to **0.44–0.74** across 3 random seeds.
+* **Provenance Guard (AI-text detection):** built a REST service combining GPT-2 perplexity, stylometric, and stock-phrase signals with appeals, audit logging, and rate limiting, raising adversarial attacks held from 39 to **47 of 56** and cutting false accusations of human writing from 6 of 8 cases to **0**.
+
+**Tools:** Python, LLMs, RAG, MCP, Hugging Face, DistilBERT, GPT-2, PyTorch, REST APIs
+
+---
+### 🌩️ Headroom - Storm-Resilient Feeder Control (Hackathon)
+**Sept 2026**
+* Built a two-level scenario MPC that keeps a power feeder within its thermal limit during storms, pairing a 48-hour outer planner over 10 weather scenarios with a 15-minute inner loop that sheds load strictly by priority tier.
+* Modeled conductor heating with IEEE 738 (within **3%** of a reference solver) and derived payments from the line constraint's dual price.
+* Shipped a live FastAPI dashboard and Docker deployment backed by **42** automated tests.
+
+**Tools:** Python, HiGHS, FastAPI, Docker, Arduino
+
+---
+### 🦾 Robotic Arm Obstacle Avoidance (Hackathon)
+**Jul 2026**
+* Trained a combined marker and arm YOLO detector on 765 labeled frames, achieving **0.985** mAP50 (0.989 precision, 0.973 recall) for on-device perception on a 4-DOF robotic arm.
+* Developed a camera-to-table path pipeline using homography calibration, line skeletonization, and closed-form inverse kinematics, with boundary-walk detours and a weighted A* fallback for replanning around obstacles.
+
+**Tools:** Python, YOLO, OpenCV, Inverse Kinematics, ESP32
+
+---
+### 👐 BrailleAI - Emotion-Aware Braille Communicator (Hackathon)
+**Jun 2026**
+* Developed a two-way communication aid for DeafBlind users that converts speech into a tactile emotion prefix and short Braille summary on a refreshable servo-driven cell, and speaks replies typed on a Perkins keyboard aloud.
+* Trained an audio-visual emotion model (wav2vec2 + ViT) on CREMA-D across 6 emotion classes and ran inference on a Raspberry Pi, streaming predictions over UART to ESP32-S3 firmware.
+
+**Tools:** Python, PyTorch, wav2vec2, ViT, Raspberry Pi, ESP32-S3
 
 ---
 ### 🤖 Projects of ECE 276B - Planning & Learning in Robotics
 **Apr 2026 – Jun 2026**
-* Implemented dynamic programming for the Door-Key grid problems, computing optimal action sequences across 7 known and randomized MiniGrid environments.
+* Implemented dynamic programming for the Door-Key grid problems, computing optimal action sequences for 7 known MiniGrid maps and a single universal policy that solves all **36** random 10×10 maps.
 * Built a 3D motion planner using weighted A* on a 26-connected grid with a parametric slab segment–AABB collision engine and forward-greedy path smoothing, clearing 7 environments (including dynamic multi-goal scenes) within strict per-goal timing budgets.
 * Solved infinite-horizon stochastic optimal control for a differential-drive robot tracking a lemniscate trajectory via Receding-Horizon Certainty Equivalent Control (CasADi/IPOPT) with slack-variable obstacle avoidance and Generalised Policy Iteration on a discretised error-state MDP.
 * **Homework:** worked through the planning & control foundations — deterministic shortest-path and label-correcting search, Markov Decision Processes with value and policy iteration, LQR, and reinforcement learning.
@@ -67,7 +123,7 @@ _Focus Areas: Machine Learning, Statistical Learning, Autonomous Systems, Energy
 ---
 ### 👀 Project of ECE 228 - Machine Learning for Physical Applications
 **Apr 2026 – Jun 2026**
-* Built **StayTuned**, a multimodal attention-detection system fusing a visual pipeline (MediaPipe landmarks → EAR/MAR/gaze/head-pose features → Bidirectional LSTM on DAiSEE) with an audio pipeline (Whisper transcription → ~75 acoustic features → LR/RF with speaker-aware GroupKFold) to classify students/drivers as attentive vs. distracted in real time.
+* Built **StayTuned**, a multimodal attention-detection system fusing a visual pipeline (MediaPipe landmarks → EAR/MAR/gaze/head-pose features → Bidirectional LSTM on DAiSEE) with an audio pipeline (Whisper transcription → ~75 acoustic features → LR/RF with speaker-aware GroupKFold) to classify students/drivers as attentive vs. distracted in real time, with the visual model reaching a macro-F1 of **0.61** on the DAiSEE test set.
 * Fused per-interval scores via grid-searched weighting (0.85 video / 0.15 audio), supporting offline batch and live webcam + microphone inference, validated against ground-truth spreadsheets.
 * Deployed a companion ESP32 + SSD1306 OLED and piezo-buzzer hardware alert for real-time attention warnings.
 * **Homework:** implemented sparse linear regression (ISTA/LASSO regularization paths, GWAS marker selection) and Poisson GLMs via maximum likelihood; compared MLP vs. Transformer models for multivariate time-series forecasting; and built Neural ODEs and Fourier Neural Operators for the 1D wave equation with super-resolution analysis.
@@ -75,10 +131,20 @@ _Focus Areas: Machine Learning, Statistical Learning, Autonomous Systems, Energy
 **Tools:** Python, TensorFlow, Keras, PyTorch, MediaPipe, OpenCV, Whisper, Scikit-learn, Librosa, ESP32/Arduino
 
 ---
+### 🔥 SAFE - Smart Analytics for Fire Emergencies (Reboot the Earth Hackathon)
+**Apr 2026**
+* Developed a wildfire intelligence platform centered on a 3D, physics-based Rothermel fire-spread simulation that accounts for wind, fuel, moisture, and slope.
+* Added interactive Helitack water-drop and fireline tools to model mitigation, rendered in React Three Fiber.
+* Implemented a multi-provider LLM failover chain (Groq, Gemini, OpenAI/Mistral, local fallback) to keep the assistant available during API outages and quota limits.
+
+**Tools:** React, Three.js, TypeScript, Node.js, Express, LangChain, Google Maps API
+
+---
 ### 🎨 Project of ECE 271B - Statistical Learning II
 **Jan 2026 – Mar 2026**
 * Researched noise-conditioned controllability and reliable random seeds in text-to-image diffusion models, building on the *All Seeds Are Not Equal* (ICLR 2025) NPNet framework.
 * Built a modular, resume-safe seed-mining pipeline generating 62k+ images with Stable Diffusion across numeracy and spatial prompt grids, with multi-GPU seed sharding, atomic writes, and OOM-fallback batching.
+* Improved SDXL spatial accuracy by **+10.6** and overall accuracy by **+10.1** percentage points over baseline by combining learned seed selection with an NPNet noise-editing network, evaluated on 6,900 images.
 * Containerized the workload with Docker (CUDA) and deployed single- and multi-GPU Kubernetes jobs with persistent storage for large-scale generation.
 * **Homework:** implemented eigenface PCA, Regularized Discriminant Analysis, and Gaussian classifiers for face recognition, and trained MLPs with backpropagation on MNIST (ReLU vs. sigmoid, SGD, learning-rate studies).
 * **Homework:** built AdaBoost with decision stumps (one-vs-all ensembles with margin analysis) and kernel SVMs (LibSVM) on MNIST.
@@ -98,8 +164,9 @@ _Focus Areas: Machine Learning, Statistical Learning, Autonomous Systems, Energy
 ---
 ### ⚡ Project of ECE 285 - Data Science & AI for Smart Grids (LLMs & Agents)
 **Jan 2026 – Mar 2026**
-* Built **SolarAgent**, an agentic LLM tool (LangGraph) pairing a natural-language front-end with a MILP optimization backend to recommend residential solar PV **and battery** sizing for real San Diego households.
+* Built **SolarInvestAgent**, an agentic LLM tool (LangGraph) pairing a natural-language front-end with a MILP optimization backend to recommend residential solar PV **and battery** sizing for real San Diego households.
 * Formulated and solved a mixed-integer linear program (HiGHS) over an 8760-hour annual dispatch, jointly sizing panels and batteries from real hardware catalogs (Tesla Powerwall, Enphase, SolarEdge) under TOU/demand tariffs, roof-area limits, budgets, federal ITC, and EV charging.
+* Reduced panel-count RMSE by **13.8×** and CAPEX MAE by **2.3×** relative to a single-shot LLM baseline across 20 household scenarios.
 * Also built a zero-cloud LLM + TF-IDF RAG advisor (Track A) for PV sizing, batch-analyzing 30 San Diego neighbourhoods with configurable local backends (Ollama/vLLM), and evaluated the agent against fixed baselines on Kubernetes.
 * Presented a paper on RLHF / InstructGPT (*Training Language Models to Follow Instructions with Human Feedback*).
 
@@ -174,7 +241,7 @@ _Focus Areas: Machine Learning, Statistical Learning, Autonomous Systems, Energy
 ---
 ### 📊 Implicit Finite Difference Scheme
 **Jan 2023 – May 2023**
-* Plotted central and implicit finite difference scheme results for 4 wave propagation speeds using **Richter wavelet**.
+* Plotted central and implicit finite difference scheme results for 4 wave propagation speeds using **Ricker wavelet**.
 
 **Tools:** Python, MATLAB
 
@@ -189,7 +256,7 @@ _Focus Areas: Machine Learning, Statistical Learning, Autonomous Systems, Energy
 ---
 ### 🧬 Predict Cancer (ML)
 **Nov 2022 – Dec 2022**
-* Aggregated 30+ feature variables, preprocessed, and analyzed patient data.
+* Aggregated 30+ feature variables, preprocessed, and analyzed real-world patient data.
 * Baseline logistic regression improved with Decision Trees, Naïve Bayes, and **SVM**.
 * Achieved **>99% accuracy** after hyperparameter tuning.
 
@@ -255,6 +322,35 @@ _Focus Areas: Machine Learning, Statistical Learning, Autonomous Systems, Energy
 * Generalizable to other industries.
 
 **Tools:** Python, Keras, TensorFlow
+
+---
+### 🧾 JobForge - AI Resume Tailor & Job Tracker
+**Personal Project**
+* Built a local-first web app that extracts ATS keywords from job descriptions, ranks projects, and makes conservative word-level edits to LaTeX resumes through interchangeable Claude, OpenAI, and Gemini backends.
+* Enforced structural validation on every edit, covered the LaTeX parser with **29** offline tests, and added a CSV-backed tracker for applications, interviews, and offers.
+
+**Tools:** Node.js, Express, JavaScript, LaTeX, LLM APIs
+
+---
+### 🏁 F1 Race Outcome Predictor
+**Personal Project**
+* Built an end-to-end pipeline that forecasts F1 finishing order from the qualifying grid, with a Dockerized PostgreSQL warehouse seeded by a custom Node.js collector covering the 2022–2025 seasons.
+* Engineered driver, constructor, and track form features and stacked XGBoost, ANN, and LSTM models with a learned meta-model, tuning the neural networks with Bayesian optimization.
+* Deployed an interactive Streamlit app for full-grid race predictions.
+
+**Tools:** Python, XGBoost, Keras, PostgreSQL, Docker, Node.js, Streamlit
+
+---
+### 🧮 Deep-ML Practice Portfolio
+**Personal Project**
+* Solved **151** hands-on machine learning exercises spanning linear algebra, deep learning, reinforcement learning, transformers, diffusion models, and SQL.
+* Hand-coded core components including self-attention, a transformer encoder layer, CNN backpropagation, a BPE tokenizer, the GRPO objective, and gradient checkpointing.
+
+**Tools:** Python, NumPy, PyTorch, JAX, Tinygrad, SQL
+
+---
+
+</details>
 
 ---
 ## 🎓 Courses & Grades
@@ -332,12 +428,12 @@ _Focus Areas: Machine Learning, Statistical Learning, Autonomous Systems, Energy
   
 | Code      | Course                             | Grade |
 | --------- | ---------------------------------- | ----- |
-| CSE 258   | RECOMMENDER SYS & WEB MINIING              | A+    |
-| ECE 143   | PROGRAMMING FOR DATA ANALYSIS              | TBD    |
+| CSE 258   | RECOMMENDER SYS & WEB MINING               | A+    |
+| ECE 143   | PROGRAMMING FOR DATA ANALYSIS              | Upcoming    |
 | ECE 148   | INTRODUCTION TO AUTONOMOUS VEHICLES        | A      |
 | ECE 225A  | PROBABILITY AND STATISTICS FOR DATA SCIENCE | B+    |
 | ECE 228   | ML FOR PHYSICAL APPLICATIONS               | A      |
-| ECE 269   | LINEAR ALGEBRA AND APPLICATIONS            | TBD    |
+| ECE 269   | LINEAR ALGEBRA AND APPLICATIONS            | Upcoming    |
 | ECE 271A  | STATISTICAL LEARNING 1                     | B+     |
 | ECE 271B  | STATISTICAL LEARNING 2                     | A      |
 | ECE 276A  | SENSING AND ESTIMATION IN ROBOTICS         | A      |
